@@ -1,0 +1,143 @@
+/* Nirvana Nook: Christmas layer
+   Loaded after style.css. Remove the two include lines per page to switch it off.
+   (christmas.js also switches itself off after its endDate.) */
+
+/* Re-skin through the site's own colour variables. Only active while html.xmas is set. */
+html.xmas {
+  --sage: #2F5D46;        /* pine: primary buttons, slot hovers */
+  --sage-deep: #1F4A3A;   /* deep pine: eyebrows, links, prices */
+  --brass: #B8924A;       /* warmer gold: dividers, stars */
+  --xmas-berry: #8C1D2F;
+  --xmas-gold: #C8A45C;
+  --xmas-snow: #FBF8F3;
+}
+
+/* Announcement bar: in normal flow above the sticky header */
+.xmas-bar {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem 1rem;
+  padding: 10px 44px 10px 16px;
+  background: var(--xmas-berry);
+  color: var(--xmas-snow);
+  font-family: 'Jost', sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+  text-align: center;
+  border-bottom: 2px solid var(--xmas-gold);
+}
+.xmas-bar a {
+  color: var(--xmas-snow);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--xmas-gold);
+}
+.xmas-bar a:hover,
+.xmas-bar a:focus-visible { color: var(--xmas-gold); }
+.xmas-bar a:focus-visible,
+.xmas-bar button:focus-visible { outline: 2px solid var(--xmas-gold); outline-offset: 3px; }
+.xmas-bar button {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  border: 0;
+  background: transparent;
+  color: var(--xmas-snow);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.8;
+}
+.xmas-bar button:hover { opacity: 1; }
+
+/* The mobile menu overlay is positioned from the top of the viewport,
+   so tuck the bar away while the menu is open to keep them aligned. */
+body:has(.mobile-nav.open) .xmas-bar { display: none; }
+
+/* Snow: decorative only, never intercepts clicks */
+.xmas-snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 50; /* below the sticky header (60) and mobile menu (55) */
+}
+
+/* Small touches */
+html.xmas ::selection { background: var(--xmas-berry); color: #fff; }
+html.xmas footer { border-top: 3px solid var(--xmas-gold); }
+
+@media (max-width: 760px) {
+  .xmas-bar { font-size: 12px; padding: 9px 40px 9px 12px; }
+}
+@media print {
+  .xmas-bar, .xmas-snow { display: none !important; }
+}
+
+
+/* ---------- Little festive pictures ---------- */
+
+/* Holly on the section divider (homepage) */
+html.xmas .divider-mark {
+  width: 132px;
+  height: 26px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 28'%3E%3Cg fill='%232F5D46'%3E%3Cpath id='l' d='M0 0C5-6.5 15-6.5 20 0C15 6.5 5 6.5 0 0Z' transform='translate(22 12) rotate(28)'/%3E%3Cpath d='M0 0C5-6.5 15-6.5 20 0C15 6.5 5 6.5 0 0Z' transform='translate(22 12) rotate(152)'/%3E%3Cpath d='M0 0C5-6.5 15-6.5 20 0C15 6.5 5 6.5 0 0Z' transform='translate(22 12) rotate(-90) scale(.65)'/%3E%3C/g%3E%3Cg fill='%238C1D2F'%3E%3Ccircle cx='20.4' cy='13' r='2.5'/%3E%3Ccircle cx='24.2' cy='13.4' r='2.5'/%3E%3Ccircle cx='22.2' cy='16.2' r='2.5'/%3E%3C/g%3E%3C/svg%3E") center / 40px 26px no-repeat,
+    linear-gradient(var(--brass), var(--brass)) left center / 42px 1px no-repeat,
+    linear-gradient(var(--brass), var(--brass)) right center / 42px 1px no-repeat;
+}
+
+/* Ornaments and candy canes hanging from the gold line above the footer */
+html.xmas footer { position: relative; }
+html.xmas footer::before,
+html.xmas footer::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  width: 120px;
+  height: 60px;
+  background-repeat: no-repeat;
+  background-size: contain;
+  pointer-events: none;
+}
+html.xmas footer::before { left: max(40px, calc(50% - 550px)); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60'%3E%3Csvg x='4' y='0' width='22' height='34' viewBox='0 0 22 34'%3E%3Cpath d='M11 0V7' stroke='%23C8A45C' stroke-width='1.2'/%3E%3Crect x='8' y='6' width='6' height='4' rx='1' fill='%23C8A45C'/%3E%3Ccircle cx='11' cy='22' r='10' fill='%238C1D2F'/%3E%3Cpath d='M5.5 18a7 7 0 0 1 4-5' stroke='%23fff' stroke-opacity='.55' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E%3Csvg x='44' y='0' width='22' height='36' viewBox='0 0 24 40'%3E%3Cg transform='translate(0 40) scale(1 -1)' fill='none' stroke-linecap='round'%3E%3Cpath d='M7 37V13a6 6 0 0 1 12 0' stroke='%23D9CDB8' stroke-width='6.6'/%3E%3Cpath d='M7 37V13a6 6 0 0 1 12 0' stroke='%23FBF8F3' stroke-width='4.8'/%3E%3Cpath d='M7 37V13a6 6 0 0 1 12 0' stroke='%238C1D2F' stroke-width='4.8' stroke-dasharray='3.6 4.4' stroke-linecap='butt'/%3E%3C/g%3E%3C/svg%3E%3Csvg x='84' y='0' width='18' height='28' viewBox='0 0 22 34'%3E%3Cpath d='M11 0V7' stroke='%23C8A45C' stroke-width='1.2'/%3E%3Crect x='8' y='6' width='6' height='4' rx='1' fill='%23C8A45C'/%3E%3Ccircle cx='11' cy='22' r='10' fill='%23C8A45C'/%3E%3Cpath d='M5.5 18a7 7 0 0 1 4-5' stroke='%23fff' stroke-opacity='.55' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E%3C/svg%3E"); }
+html.xmas footer::after  { right: max(40px, calc(50% - 550px)); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60'%3E%3Csvg x='12' y='0' width='18' height='28' viewBox='0 0 22 34'%3E%3Cpath d='M11 0V7' stroke='%23C8A45C' stroke-width='1.2'/%3E%3Crect x='8' y='6' width='6' height='4' rx='1' fill='%23C8A45C'/%3E%3Ccircle cx='11' cy='22' r='10' fill='%23C8A45C'/%3E%3Cpath d='M5.5 18a7 7 0 0 1 4-5' stroke='%23fff' stroke-opacity='.55' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E%3Csvg x='52' y='0' width='22' height='36' viewBox='0 0 24 40'%3E%3Cg transform='translate(0 40) scale(1 -1)' fill='none' stroke-linecap='round'%3E%3Cpath d='M7 37V13a6 6 0 0 1 12 0' stroke='%23D9CDB8' stroke-width='6.6'/%3E%3Cpath d='M7 37V13a6 6 0 0 1 12 0' stroke='%23FBF8F3' stroke-width='4.8'/%3E%3Cpath d='M7 37V13a6 6 0 0 1 12 0' stroke='%238C1D2F' stroke-width='4.8' stroke-dasharray='3.6 4.4' stroke-linecap='butt'/%3E%3C/g%3E%3C/svg%3E%3Csvg x='92' y='0' width='22' height='34' viewBox='0 0 22 34'%3E%3Cpath d='M11 0V7' stroke='%23C8A45C' stroke-width='1.2'/%3E%3Crect x='8' y='6' width='6' height='4' rx='1' fill='%23C8A45C'/%3E%3Ccircle cx='11' cy='22' r='10' fill='%238C1D2F'/%3E%3Cpath d='M5.5 18a7 7 0 0 1 4-5' stroke='%23fff' stroke-opacity='.55' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E%3C/svg%3E"); }
+@media (max-width: 760px) {
+  html.xmas footer::before { left: 20px; width: 90px; height: 45px; }
+  html.xmas footer::after  { display: none; }
+}
+
+/* Small icons in the announcement bar */
+.xmas-bar .xmas-ico { display: inline-block; height: 18px; width: auto; vertical-align: middle; }
+@media (max-width: 760px) { .xmas-bar .xmas-ico.end { display: none; } }
+
+/* Santa's sleigh: one slow pass across the homepage hero */
+.xmas-sleigh {
+  position: absolute;
+  top: 9%;
+  left: 0;
+  width: 104px;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  animation: xmas-fly 15s linear 0.4s 1 forwards;
+}
+.xmas-sleigh svg { display: block; width: 100%; height: auto; animation: xmas-bob 3.2s ease-in-out infinite; }
+@keyframes xmas-fly {
+  0%   { transform: translateX(-140px); opacity: 0; }
+  6%   { opacity: 1; }
+  94%  { opacity: 1; }
+  100% { transform: translateX(calc(100vw + 40px)); opacity: 0; }
+}
+@keyframes xmas-bob { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-8px) rotate(2deg); } }
+@media (max-width: 760px) { .xmas-sleigh { width: 78px; top: 6%; } }
+@media (prefers-reduced-motion: reduce) { .xmas-sleigh { display: none; } }
