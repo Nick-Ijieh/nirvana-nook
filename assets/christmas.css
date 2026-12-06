@@ -20,7 +20,7 @@ html.xmas {
   align-items: center;
   justify-content: center;
   gap: 0.2rem 1rem;
-  padding: 10px 44px 10px 16px;
+  padding: 10px 44px; /* equal left and right so the message stays centred; the x is positioned absolutely */
   background: var(--xmas-berry);
   color: var(--xmas-snow);
   font-family: 'Jost', sans-serif;
@@ -77,7 +77,7 @@ html.xmas ::selection { background: var(--xmas-berry); color: #fff; }
 html.xmas footer { border-top: 3px solid var(--xmas-gold); }
 
 @media (max-width: 760px) {
-  .xmas-bar { font-size: 12px; padding: 9px 40px 9px 12px; }
+  .xmas-bar { font-size: 12px; padding: 9px 40px; }
 }
 @media print {
   .xmas-bar, .xmas-snow { display: none !important; }
